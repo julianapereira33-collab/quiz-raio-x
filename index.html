@@ -594,6 +594,17 @@ function env(d){
 // UTM da campanha (guardada na sessao)
 var UTM=(function(){var q=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','src','ref'].forEach(function(k){var v=q.get(k);if(v)o[k]=v.slice(0,120);});try{if(Object.keys(o).length)sessionStorage.setItem('rx_utm',JSON.stringify(o));else o=JSON.parse(sessionStorage.getItem('rx_utm')||'{}');}catch(_){}return o;})();
 var TESTE=/[?&]teste=1/.test(location.search);
+// B2B: link de parceira (?b2b=slug). Marca a origem e usa o checkout de afiliada dela, se houver.
+(function(){var q=new URLSearchParams(location.search),s=(q.get('b2b')||'').toLowerCase();
+  try{if(/^[a-z0-9-]{3,40}$/.test(s))sessionStorage.setItem('rx_b2b',s);else s=sessionStorage.getItem('rx_b2b')||'';}catch(_){}
+  if(!s)return;UTM.utm_source='b2b-'+s;UTM.src='b2b-'+s;UTM.utm_medium=UTM.utm_medium||'afiliado';
+  fetch(CFG.sb+'/rest/v1/rpc/parceiro_publico',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.sbk,Authorization:'Bearer '+CFG.sbk},body:JSON.stringify({p_slug:s})})
+    .then(function(r){return r.ok?r.json():null;}).then(function(d){
+      var p=d&&(d.produtos||[]).filter(function(x){return x.slug==='raio_x';})[0];
+      if(!p||!p.checkout||p.checkout.indexOf('https://pay.cakto.com.br/')!==0)return;
+      CFG.ck=p.checkout;document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(function(a){a.href=p.checkout;});
+    }).catch(function(){});
+})();
 // grava o lead no CRM DAS G (tabela leads, origem "Quiz Raio X")
 function crm(d){
   if(TESTE||!CFG.sb)return;
