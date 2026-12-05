@@ -121,7 +121,7 @@ h2{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,6.5vw,36px);font-
       <div style="text-align:center"><div class="sn">13</div><div class="sl">Anos exp.</div></div>
       <div style="text-align:center"><div class="sn">2min</div><div class="sl">Resultado</div></div>
     </div>
-    <div style="text-align:center;font-size:12px;color:var(--m2);margin-top:6px" id="cnt">44 mulheres fazendo agora</div>
+    
   </div>
 </div>
 
@@ -228,6 +228,11 @@ h2{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,6.5vw,36px);font-
       <div class="wpp">🇧🇷 +55</div>
       <input class="inp wpi" id="fw" type="tel" placeholder="(14) 9 9679-5653" maxlength="16" oninput="mwpp(this)" inputmode="numeric">
     </div>
+    <input id="fh" name="website" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
+    <label style="display:flex;gap:8px;align-items:flex-start;font-size:11px;color:var(--m);margin:4px 0 10px;line-height:1.4;text-align:left">
+      <input id="fc" type="checkbox" style="margin-top:2px;accent-color:#D6B35A">
+      <span>Aceito receber meu diagnóstico e contatos da DAS G por WhatsApp e e-mail, conforme a <a href="https://crm.dasgcouture.com.br/privacidade.html" target="_blank" style="color:var(--g)">política de privacidade</a>. Posso cancelar quando quiser.</span>
+    </label>
     <button class="btn" onclick="cap()">Receber meu diagnóstico grátis →</button>
     <div style="font-size:11px;color:var(--m2);margin-top:8px;text-align:center">🔒 100% gratuito · Sem spam</div>
   </div>
@@ -412,7 +417,7 @@ h2{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,6.5vw,36px);font-
 
     <div class="pbox">
       <div class="pde">De R$ 497,00</div>
-      <div class="ppor">R$47,90</div>
+      <div class="ppor">R$ 97,00</div>
       <div class="plab">pagamento único · acesso imediato</div>
       <div class="pfor">🔒 Pix · Cartão · Boleto</div>
     </div>
@@ -446,7 +451,7 @@ h2{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,6.5vw,36px);font-
 
     <div class="ob">
       <div class="oq">"Estou sem dinheiro..."</div>
-      <div class="or">Sem autoestima, como você vai conseguir mais dinheiro? Mulheres bem vestidas se apresentam melhor, conseguem mais oportunidades — <strong style="color:var(--w)">e até ganham mais</strong>. R$47,90 é menos do que qualquer peça errada que você já comprou e nunca usou.</div>
+      <div class="or">Sem autoestima, como você vai conseguir mais dinheiro? Mulheres bem vestidas se apresentam melhor, conseguem mais oportunidades — <strong style="color:var(--w)">e até ganham mais</strong>. R$ 97,00 é menos do que qualquer peça errada que você já comprou e nunca usou.</div>
     </div>
 
     <div class="ob">
@@ -466,7 +471,7 @@ h2{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,6.5vw,36px);font-
 
     <div class="pbox">
       <div class="pde">De R$ 497,00</div>
-      <div class="ppor">R$47,90</div>
+      <div class="ppor">R$ 97,00</div>
       <div class="plab">pagamento único · acesso imediato</div>
     </div>
 
@@ -486,7 +491,7 @@ h2{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,6.5vw,36px);font-
 </div>
 
 <script>
-var CFG={sh:'https://script.google.com/macros/s/AKfycbyZWZmE4oyQ1GWlnTnGd6S2i1DXz_ptzhPFjPJvBwY4howBPJmvsXu-Ol3vkEj14Rc-sw/exec',ck:'https://pay.cakto.com.br/34n4m39_818133'};
+var CFG={sb:'https://gfmvyujaxlwizmvwmcfm.supabase.co',sbk:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdmbXZ5dWpheGx3aXptdndtY2ZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA4OTg4MjcsImV4cCI6MjA5NjQ3NDgyN30.KYlmOQXsYO0xtF7Y14M_8SM3jCoVkcU512K8C2F3izY',px:'1217277006407436',sh:'https://script.google.com/macros/s/AKfycbyZWZmE4oyQ1GWlnTnGd6S2i1DXz_ptzhPFjPJvBwY4howBPJmvsXu-Ol3vkEj14Rc-sw/exec',ck:'https://pay.cakto.com.br/34n4m39_818133'};
 var lead={};
 var resp={r1:'',r2:'',r3:'',r4:'',r5:'',r6:'',r7:'',r8:'',r9:''};
 var mapa={s1:'r1',s2:'r2',s3:'r3',s4:'r4',s5:'r5',s6:'r6',s7:'r7',s8:'r8',s9:'r9'};
@@ -536,6 +541,7 @@ function cap(){
   if(!n){alert('Informe seu nome.');return;}
   if(!e||!e.includes('@')){alert('Informe um e-mail válido.');return;}
   if(w.replace(/\D/g,'').length<10){alert('Informe WhatsApp com DDD.');return;}
+  if(!document.getElementById('fc').checked){alert('Para receber o diagnóstico, marque a autorização de contato.');return;}
   _enviado=true;
   // Desabilitar botão visualmente
   var btn=document.querySelector('#sl_lead .btn');
@@ -551,11 +557,13 @@ function cap(){
   };
   var dn=document.getElementById('dn');if(dn)dn.textContent=n.split(' ')[0]+'!';
   env(lead);
+  crm(lead);
+  try{if(window.fbq)fbq('track','Lead',{content_name:'Raio X do Estilo'});}catch(_){}
   ir('sl');
 }
 
 function env(d){
-  if(!CFG.sh)return;
+  if(!CFG.sh||/[?&]teste=1/.test(location.search))return;
   // Montar payload com todas as respostas e rastreamento
   var payload={
     nome:    d.nome,
@@ -582,6 +590,25 @@ function env(d){
   var p=new URLSearchParams(payload);
   new Image().src=CFG.sh+'?'+p.toString();
 }
+
+// UTM da campanha (guardada na sessao)
+var UTM=(function(){var q=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','src','ref'].forEach(function(k){var v=q.get(k);if(v)o[k]=v.slice(0,120);});try{if(Object.keys(o).length)sessionStorage.setItem('rx_utm',JSON.stringify(o));else o=JSON.parse(sessionStorage.getItem('rx_utm')||'{}');}catch(_){}return o;})();
+var TESTE=/[?&]teste=1/.test(location.search);
+// grava o lead no CRM DAS G (tabela leads, origem "Quiz Raio X")
+function crm(d){
+  if(TESTE||!CFG.sb)return;
+  var corpo={p:{nome:d.nome,email:d.email,whatsapp:d.whatsapp,consentimento:'sim',versao_politica:'2026-11-24',ultima_tela:d.ultima_tela||'',respostas:d.respostas||{},utm:UTM,website:(document.getElementById('fh')||{}).value||''}};
+  fetch(CFG.sb+'/rest/v1/rpc/lead_quiz_capturar',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.sbk,Authorization:'Bearer '+CFG.sbk},body:JSON.stringify(corpo)})
+    .then(function(r){return r.json();}).then(function(j){if(j&&j.id){try{sessionStorage.setItem('rx_lead',j.id);}catch(_){}}}).catch(function(){});
+}
+// leva nome/e-mail para o checkout e marca o clique no pixel
+document.addEventListener('click',function(ev){
+  var a=ev.target.closest&&ev.target.closest('a[href*="pay.cakto.com.br"]');if(!a)return;
+  try{if(window.fbq)fbq('track','InitiateCheckout',{content_name:'Raio X do Estilo',value:97,currency:'BRL'});}catch(_){}
+  try{var u=new URL(a.href);if(lead.nome)u.searchParams.set('name',lead.nome);if(lead.email)u.searchParams.set('email',lead.email);Object.keys(UTM).forEach(function(k){u.searchParams.set(k,UTM[k]);});a.href=u.toString();}catch(_){}
+},true);
+// pixel Meta (DAS G)
+if(!TESTE&&CFG.px){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',CFG.px);fbq('track','PageView');}
 
 window.testarSheets=function(){
   env({
@@ -612,9 +639,9 @@ function sntf(){
   var el=document.getElementById('ntf');el.classList.add('on');
   setTimeout(function(){el.classList.remove('on');},3500);
 }
-setTimeout(function(){sntf();setInterval(sntf,22000);},9000);
+/* notificacoes simuladas desligadas (prova social falsa e risco no CDC) */
 
-var _nc=44+Math.floor(Math.random()*10);
+var _nc=0; if(false)
 setInterval(function(){
   _nc=Math.max(36,Math.min(64,_nc+(Math.random()>.5?1:-1)));
   var el=document.getElementById('cnt');if(el)el.textContent=_nc+' mulheres fazendo agora';
