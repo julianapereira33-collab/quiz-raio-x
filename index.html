@@ -316,7 +316,8 @@ h2{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,6.5vw,36px);font-
       <ul class="ul" id="dpassos" style="margin-top:4px"></ul>
     </div>
     <div style="background:rgba(214,179,90,.07);border:1px solid var(--gl);padding:12px 14px;font-size:clamp(14px,3.8vw,14px);color:rgba(255,255,255,.85);line-height:1.6;font-style:italic" id="dponte"></div>
-    <button class="btn" style="margin-top:12px" onclick="ir('sdor')">Ver o próximo passo →</button>
+    <p style="font-size:12px;color:var(--m2);text-align:center;margin-top:12px">📩 Uma cópia deste diagnóstico chega no seu e-mail e no seu WhatsApp em alguns minutos.</p>
+    <button class="btn" style="margin-top:8px" onclick="ir('sdor')">Ver o próximo passo →</button>
   </div>
 </div>
 
@@ -495,7 +496,7 @@ h2{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,6.5vw,36px);font-
 </div>
 
 <script>
-var CFG={sb:'https://gfmvyujaxlwizmvwmcfm.supabase.co',sbk:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdmbXZ5dWpheGx3aXptdndtY2ZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA4OTg4MjcsImV4cCI6MjA5NjQ3NDgyN30.KYlmOQXsYO0xtF7Y14M_8SM3jCoVkcU512K8C2F3izY',px:'1217277006407436',sh:'https://script.google.com/macros/s/AKfycbyZWZmE4oyQ1GWlnTnGd6S2i1DXz_ptzhPFjPJvBwY4howBPJmvsXu-Ol3vkEj14Rc-sw/exec',ck:'https://pay.cakto.com.br/xngfmi5_912936'};
+var CFG={sb:'https://gfmvyujaxlwizmvwmcfm.supabase.co',sbk:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdmbXZ5dWpheGx3aXptdndtY2ZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA4OTg4MjcsImV4cCI6MjA5NjQ3NDgyN30.KYlmOQXsYO0xtF7Y14M_8SM3jCoVkcU512K8C2F3izY',px:'1217277006407436',sh:'https://script.google.com/macros/s/AKfycbyZWZmE4oyQ1GWlnTnGd6S2i1DXz_ptzhPFjPJvBwY4howBPJmvsXu-Ol3vkEj14Rc-sw/exec',ck:'https://pay.cakto.com.br/xngfmi5_912936',wh:'https://n8n.srv1890228.hstgr.cloud/webhook/dasg-raiox-diagnostico'};
 var lead={};
 var resp={r1:'',r2:'',r3:'',r4:'',r5:'',r6:'',r7:'',r8:'',r9:''};
 var ri={};
@@ -641,7 +642,12 @@ function finalizar(){
   lead.progresso='s9';
   lead.ts=new Date().toISOString();
   env(lead);
-  crm(lead);
+  // grava as 9 respostas no CRM e pede o envio do diagnóstico por e-mail e WhatsApp
+  var p=crm(lead);
+  if(p&&p.then)p.then(function(id){
+    id=id||(function(){try{return sessionStorage.getItem('rx_lead');}catch(_){return '';}})();
+    if(id)fetch(CFG.wh+'?lead='+encodeURIComponent(id),{mode:'no-cors'}).catch(function(){});
+  });
 }
 
 function env(d){
@@ -691,8 +697,8 @@ var TESTE=/[?&]teste=1/.test(location.search);
 function crm(d){
   if(TESTE||!CFG.sb)return;
   var corpo={p:{nome:d.nome,email:d.email,whatsapp:d.whatsapp,consentimento:'sim',versao_politica:'2026-11-24',ultima_tela:d.ultima_tela||'',respostas:d.respostas||{},utm:UTM,website:(document.getElementById('fh')||{}).value||''}};
-  fetch(CFG.sb+'/rest/v1/rpc/lead_quiz_capturar',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.sbk,Authorization:'Bearer '+CFG.sbk},body:JSON.stringify(corpo)})
-    .then(function(r){return r.json();}).then(function(j){if(j&&j.id){try{sessionStorage.setItem('rx_lead',j.id);}catch(_){}}}).catch(function(){});
+  return fetch(CFG.sb+'/rest/v1/rpc/lead_quiz_capturar',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.sbk,Authorization:'Bearer '+CFG.sbk},body:JSON.stringify(corpo)})
+    .then(function(r){return r.json();}).then(function(j){if(j&&j.id){try{sessionStorage.setItem('rx_lead',j.id);}catch(_){}}return j&&j.id;}).catch(function(){});
 }
 // leva nome/e-mail para o checkout e marca o clique no pixel
 document.addEventListener('click',function(ev){
